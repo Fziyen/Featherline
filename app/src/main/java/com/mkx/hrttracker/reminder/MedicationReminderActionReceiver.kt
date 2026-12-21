@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import com.mkx.hrttracker.data.repository.HomeSnapshotRepository
 import com.mkx.hrttracker.di.AppScope
+import com.mkx.hrttracker.model.settings.REMINDER_SNOOZE_MINUTES
 import com.mkx.hrttracker.util.AppDiagnosticsLogger
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
@@ -95,6 +96,7 @@ class MedicationReminderActionReceiver : BroadcastReceiver() {
             slots = slots,
             logTargets = logTargets,
             notificationTag = notificationTag,
+            snoozeMinutes = intent.getIntExtra(EXTRA_SNOOZE_MINUTES, 0).takeIf { it > 0 && it in REMINDER_SNOOZE_MINUTES },
             deadline = deadline,
             appScope = appScope,
             actionHandler = actionHandler,
@@ -118,6 +120,8 @@ internal fun handleReminderAction(
     homeSnapshotRepository: HomeSnapshotRepository,
     diagnosticsLogger: AppDiagnosticsLogger,
     pendingResult: BroadcastReceiver.PendingResult,
+    /** Snooze's, when picked on the full-screen alarm; null for the one set in Settings. */
+    snoozeMinutes: Int? = null,
 ) {
     appScope.launch {
         runCatching {
@@ -148,6 +152,7 @@ internal fun handleReminderAction(
                 ACTION_MEDICATION_REMINDER_SNOOZE -> actionHandler.snooze(
                     slots = slots,
                     notificationTag = notificationTag,
+                    pickedMinutes = snoozeMinutes,
                 )
 
                 ACTION_MEDICATION_REMINDER_DISMISSED -> actionHandler.dismissed(slots = slots)
@@ -194,3 +199,4 @@ const val ACTION_PATCH_REMOVAL_CONFIRM =
 const val EXTRA_REMINDER_SLOTS = "reminderSlots"
 const val EXTRA_REMINDER_LOG_TARGETS = "reminderLogTargets"
 const val EXTRA_NOTIFICATION_TAG = "notificationTag"
+const val EXTRA_SNOOZE_MINUTES = "snoozeMinutes"

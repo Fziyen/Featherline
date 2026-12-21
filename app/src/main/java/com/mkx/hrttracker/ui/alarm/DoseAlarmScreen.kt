@@ -9,6 +9,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,6 +31,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -38,9 +41,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -64,6 +69,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.mkx.hrttracker.R
+import com.mkx.hrttracker.model.settings.REMINDER_SNOOZE_MINUTES
+import com.mkx.hrttracker.ui.components.HrtDropdownMenu
+import com.mkx.hrttracker.ui.components.HrtDropdownMenuItem
 import com.mkx.hrttracker.ui.components.HrtSection
 import com.mkx.hrttracker.ui.components.PreferenceSegmentedListItem
 import com.mkx.hrttracker.ui.theme.HrtTrackerTheme
@@ -89,7 +97,8 @@ internal fun DoseAlarmScreen(
     onSkip: () -> Unit,
     /** 0: no Snooze. */
     snoozeMinutes: Int,
-    onSnooze: () -> Unit,
+    /** The minutes picked from the button's menu; null for a tap on it, which takes [snoozeMinutes]. */
+    onSnooze: (Int?) -> Unit,
     onDismiss: () -> Unit,
     onOpenApp: () -> Unit,
 ) {
@@ -190,16 +199,7 @@ internal fun DoseAlarmScreen(
                 )
                 // A tap is enough: the dose rings again.
                 if (snoozeMinutes > 0) {
-                    FilledTonalButton(
-                        onClick = onSnooze,
-                        modifier = halfWidth(),
-                        contentPadding = ButtonPadding,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.dose_alarm_snooze, snoozeMinutes),
-                            textAlign = TextAlign.Center,
-                        )
-                    }
+                    SnoozeButton(defaultMinutes = snoozeMinutes, onSnooze = onSnooze, modifier = halfWidth())
                 }
             }
             ButtonPair {
@@ -252,6 +252,55 @@ internal fun DoseAlarmScreen(
                     answers(Modifier.fillMaxWidth())
                 }
             }
+        }
+    }
+}
+
+/** Snooze: a tap takes the time set in Settings, and the arrow at its end offers the others. */
+@Composable
+private fun SnoozeButton(defaultMinutes: Int, onSnooze: (Int?) -> Unit, modifier: Modifier = Modifier) {
+    var isMenuExpanded by remember { mutableStateOf(false) }
+    Box(modifier = modifier) {
+        FilledTonalButton(
+            onClick = { onSnooze(null) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight()
+                .heightIn(min = ButtonMinHeight),
+            // Clear of the arrow on both sides, so the label stays centered.
+            contentPadding = PaddingValues(horizontal = 28.dp, vertical = 8.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.reminder_notification_action_snooze),
+                textAlign = TextAlign.Center,
+            )
+        }
+        Box(modifier = Modifier.align(Alignment.CenterEnd)) {
+            Box(
+                modifier = Modifier
+                    .size(width = SnoozeArrowWidth, height = ButtonMinHeight)
+                    .clip(CircleShape)
+                    .clickable(role = Role.Button) { isMenuExpanded = true },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.ArrowDropDown,
+                    contentDescription = stringResource(R.string.dose_alarm_snooze_options),
+                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+            HrtDropdownMenu(
+                expanded = isMenuExpanded,
+                onDismissRequest = { isMenuExpanded = false },
+                items = REMINDER_SNOOZE_MINUTES.filter { it > 0 }.map { minutes ->
+                    HrtDropdownMenuItem(
+                        text = stringResource(R.string.settings_reminder_repeats_interval_value, minutes),
+                        onClick = { onSnooze(minutes) },
+                        selected = minutes == defaultMinutes,
+                    )
+                },
+            )
         }
     }
 }
@@ -371,6 +420,7 @@ private val SideBySideMaxHeight = 560.dp
 private val BadgeMinHeight = 640.dp
 private val LogButtonMinHeight = 72.dp
 private val ButtonMinHeight = 56.dp
+private val SnoozeArrowWidth = 44.dp
 private val ButtonPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
 private const val HOLD_MS = 700
 

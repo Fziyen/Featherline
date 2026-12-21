@@ -705,7 +705,7 @@
     <string name="dose_alarm_settings_try">Try the alarm</string>
     <string name="dose_alarm_hold_to_log">Hold to log</string>
     <string name="dose_alarm_hold_to_skip">Hold to skip</string>
-    <string name="dose_alarm_snooze">Snooze %1$d min</string>
+    <string name="dose_alarm_snooze_options">Choose snooze time</string>
     <string name="dose_alarm_dismiss">Dismiss</string>
     <string name="dose_alarm_open_app">Open app</string>
     <string name="dose_alarm_preview_plan">Morning</string>

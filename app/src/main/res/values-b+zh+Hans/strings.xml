@@ -679,7 +679,7 @@
     <string name="dose_alarm_settings_try">试一下闹钟</string>
     <string name="dose_alarm_hold_to_log">按住以记录</string>
     <string name="dose_alarm_hold_to_skip">按住以跳过</string>
-    <string name="dose_alarm_snooze">%1$d 分钟后提醒</string>
+    <string name="dose_alarm_snooze_options">选择稍后提醒的时间</string>
     <string name="dose_alarm_dismiss">关闭</string>
     <string name="dose_alarm_open_app">打开应用</string>
     <string name="dose_alarm_preview_plan">早上</string>

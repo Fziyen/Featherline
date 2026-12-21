@@ -181,19 +181,20 @@ class MedicationReminderActionHandler @Inject constructor(
     }
 
     /**
-     * Snooze: the reminder goes, and its dose rings again in the minutes set in Settings, with its
-     * repeats counted from there. The toast names the plan's next alert, which is the plan's next
-     * dose when that comes first.
+     * Snooze: the reminder goes, and its dose rings again in [pickedMinutes], or else the
+     * minutes set in Settings, with its repeats counted from there. The toast names the plan's
+     * next alert, which is the plan's next dose when that comes first.
      */
     suspend fun snooze(
         slots: List<MedicationReminderSlot>,
         notificationTag: String?,
         now: Instant = Instant.now(),
+        pickedMinutes: Int? = null,
     ) {
         // One plan's dose per reminder.
         val slot = slots.maxByOrNull(MedicationReminderSlot::scheduledAt) ?: return
         // Turned off with the reminder still on screen: the tap still means later.
-        val minutes = settingsRepository.getCurrentSettings().reminderSnoozeMinutes.takeIf { it > 0 }
+        val minutes = pickedMinutes ?: settingsRepository.getCurrentSettings().reminderSnoozeMinutes.takeIf { it > 0 }
             ?: DEFAULT_REMINDER_SNOOZE_MINUTES
         // The store keeps millis, and a delivery is told by its instant.
         val until = now.truncatedTo(ChronoUnit.MILLIS).plus(Duration.ofMinutes(minutes.toLong()))

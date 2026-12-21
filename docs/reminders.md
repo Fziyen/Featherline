@@ -45,7 +45,8 @@ model-checked by the `verify-reminders` skill.
    "Notifications will stop for this dose."
 5. **Snooze** puts the dose off by the minutes set in Settings → Snooze
    (Off, 5, 15, 30, 45, 60 or 120; default 15; on an idle phone Doze can
-   make a 5 ring late):
+   make a 5 ring late), or by the time picked from the arrow on the
+   full-screen alarm's Snooze button (`EXTRA_SNOOZE_MINUTES`):
    its alerts then count from the snooze's end in place of the dose time,
    the full count again. Rule 2's stops hold, so one put off past the
    plan's next dose rings no more. Toast: the plan's next alert. With Off

@@ -38,6 +38,7 @@ import com.mkx.hrttracker.reminder.ACTION_MEDICATION_REMINDER_SKIP
 import com.mkx.hrttracker.reminder.ACTION_MEDICATION_REMINDER_SNOOZE
 import com.mkx.hrttracker.reminder.EXTRA_NOTIFICATION_TAG
 import com.mkx.hrttracker.reminder.EXTRA_REMINDER_SLOTS
+import com.mkx.hrttracker.reminder.EXTRA_SNOOZE_MINUTES
 import com.mkx.hrttracker.reminder.MedicationReminderBundle
 import com.mkx.hrttracker.reminder.MedicationReminderScheduler
 import com.mkx.hrttracker.reminder.MedicationReminderSlot
@@ -182,7 +183,7 @@ class DoseAlarmActivity : AppCompatActivity() {
                     onLog = { answer(request, bundle, ACTION_MEDICATION_REMINDER_LOG_NOW) },
                     onSkip = { answer(request, bundle, ACTION_MEDICATION_REMINDER_SKIP) },
                     snoozeMinutes = settings.reminderSnoozeMinutes,
-                    onSnooze = { answer(request, bundle, ACTION_MEDICATION_REMINDER_SNOOZE) },
+                    onSnooze = { minutes -> answer(request, bundle, ACTION_MEDICATION_REMINDER_SNOOZE, minutes) },
                     onDismiss = { close(request, reason = "dismissed") },
                     onOpenApp = { openApp(bundle) },
                 )
@@ -237,11 +238,21 @@ class DoseAlarmActivity : AppCompatActivity() {
     }
 
     /** Sends the notification's own [action] for what is shown, then closes; a preview only closes. */
-    private fun answer(request: DoseAlarmRequest, bundle: MedicationReminderBundle?, action: String) {
+    private fun answer(
+        request: DoseAlarmRequest,
+        bundle: MedicationReminderBundle?,
+        action: String,
+        /** Snooze's, when picked here; null for the one set in Settings. */
+        snoozeMinutes: Int? = null,
+    ) {
         // One answer per alarm: nothing more is sent once it has gone.
         if (request !in requests) return
         if (bundle != null && request is DoseAlarmRequest.Dose) {
-            sendBroadcast(buildReminderActionIntent(this, action, bundle, request.notificationTag))
+            sendBroadcast(
+                buildReminderActionIntent(this, action, bundle, request.notificationTag).apply {
+                    snoozeMinutes?.let { putExtra(EXTRA_SNOOZE_MINUTES, it) }
+                }
+            )
         }
         close(request, reason = action)
     }
