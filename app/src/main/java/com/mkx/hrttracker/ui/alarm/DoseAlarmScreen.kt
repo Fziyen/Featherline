@@ -27,18 +27,19 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowDropDown
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -256,38 +257,48 @@ internal fun DoseAlarmScreen(
     }
 }
 
-/** Snooze: a tap takes the time set in Settings, and the arrow at its end offers the others. */
+/**
+ * Snooze, in two parts with a line between them: the label takes the time set in Settings, and the
+ * arrow offers the others.
+ */
 @Composable
 private fun SnoozeButton(defaultMinutes: Int, onSnooze: (Int?) -> Unit, modifier: Modifier = Modifier) {
     var isMenuExpanded by remember { mutableStateOf(false) }
-    Box(modifier = modifier) {
-        FilledTonalButton(
-            onClick = { onSnooze(null) },
+    val contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+    Row(
+        modifier = modifier
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.secondaryContainer),
+    ) {
+        Box(
             modifier = Modifier
-                .fillMaxWidth()
+                .weight(1f)
                 .fillMaxHeight()
-                .heightIn(min = ButtonMinHeight),
-            // Clear of the arrow on both sides, so the label stays centered.
-            contentPadding = PaddingValues(horizontal = 28.dp, vertical = 8.dp),
+                .clickable(role = Role.Button) { onSnooze(null) }
+                .padding(ButtonPadding),
+            contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = stringResource(R.string.reminder_notification_action_snooze),
+                style = MaterialTheme.typography.labelLarge,
+                color = contentColor,
                 textAlign = TextAlign.Center,
             )
         }
-        Box(modifier = Modifier.align(Alignment.CenterEnd)) {
+        VerticalDivider(modifier = Modifier.fillMaxHeight(), thickness = 2.dp, color = contentColor)
+        Box {
             Box(
                 modifier = Modifier
-                    .size(width = SnoozeArrowWidth, height = ButtonMinHeight)
-                    .clip(CircleShape)
+                    .width(SnoozeArrowWidth)
+                    .fillMaxHeight()
                     .clickable(role = Role.Button) { isMenuExpanded = true },
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     imageVector = Icons.Rounded.ArrowDropDown,
                     contentDescription = stringResource(R.string.dose_alarm_snooze_options),
-                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                    modifier = Modifier.size(20.dp),
+                    tint = contentColor,
+                    modifier = Modifier.size(24.dp),
                 )
             }
             HrtDropdownMenu(
@@ -420,7 +431,7 @@ private val SideBySideMaxHeight = 560.dp
 private val BadgeMinHeight = 640.dp
 private val LogButtonMinHeight = 72.dp
 private val ButtonMinHeight = 56.dp
-private val SnoozeArrowWidth = 44.dp
+private val SnoozeArrowWidth = 48.dp
 private val ButtonPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
 private const val HOLD_MS = 700
 
