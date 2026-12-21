@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Featherline</string>
+    <string name="app_name">My Doses</string>
     <string name="tab_main">主頁</string>
     <string name="tab_plan">計劃</string>
     <string name="tab_journal">日記</string>
@@ -819,7 +819,7 @@
     <string name="settings_backup_security_key_nfc_off_message">請開啟 NFC，或者插入你嘅安全密鑰</string>
     <string name="external_import_source">來自 %1$s</string>
     <string name="external_import_featherline_confirm_title">匯入呢個檔案？</string>
-    <string name="external_import_newer_version">呢個檔案由較新版本嘅 Featherline 建立，請先更新應用程式</string>
+    <string name="external_import_newer_version">呢個檔案由較新版本嘅 My Doses 建立，請先更新應用程式</string>
     <plurals name="settings_backup_remove_keys_title">
         <item quantity="other">移除 %1$d 個密鑰？</item>
     </plurals>
@@ -852,7 +852,7 @@
     <string name="settings_backup_restore_success">備份已還原</string>
     <string name="settings_backup_restore_failed">密碼錯誤或備份檔案已損壞</string>
     <string name="settings_backup_restore_unable">未能還原，請再試一次</string>
-    <string name="settings_backup_restore_newer_version">呢個檔案由較新版本嘅 Featherline 建立，請先更新應用程式</string>
+    <string name="settings_backup_restore_newer_version">呢個檔案由較新版本嘅 My Doses 建立，請先更新應用程式</string>
     <string name="settings_backup_restore_incompatible_file">備份檔案唔相容</string>
     <string name="settings_backup_restore_confirm_title">還原備份？</string>
     <string name="settings_backup_restore_this_device">呢部裝置</string>
@@ -1037,20 +1037,6 @@
     <string name="settings_diagnostics_export_success">診斷記錄已匯出</string>
     <string name="settings_diagnostics_export_failed">未能匯出診斷記錄</string>
     <string name="settings_about">關於</string>
-    <string name="settings_about_privacy_policy">私隱政策</string>
-    <string name="settings_about_open_source_licenses">開源授權條款</string>
-    <string name="settings_about_model">關於模型</string>
-    <string name="settings_github_repo">GitHub 儲存庫</string>
-    <string name="settings_about_contact_developer">聯絡開發者</string>
-    <string name="settings_about_feedback">意見同建議</string>
-    <string name="settings_about_feedback_summary">透過電郵傳送意見</string>
-    <string name="settings_about_feedback_subject">%1$s 意見同建議</string>
-    <string name="settings_about_feedback_body">請喺呢度寫低你嘅意見或建議。\n\n\n---\n版本名稱：%1$s\n版本代碼：%2$s</string>
-    <string name="settings_about_feedback_chooser_title">傳送意見</string>
-    <string name="settings_about_feedback_no_email_app">冇可用嘅電郵應用程式</string>
-    <string name="settings_about_open_link_title">開啟外部連結</string>
-    <string name="settings_about_open_link_message">呢條連結會喺應用程式以外開啟，係咪要繼續？</string>
-    <string name="settings_about_open_link_confirm">開啟</string>
     <string name="settings_about_app_info_version">%1$s (%2$s)</string>
     <string name="settings_about_app_info_copy_text">%1$s (%2$s)</string>
     <string name="settings_about_app_info_copied">已複製</string>
@@ -1121,7 +1107,7 @@
     <string name="onboarding_start_tagline">記錄 HRT 用藥、檢視血藥濃度、掌握用藥節奏</string>
     <string name="onboarding_start_cta">開始使用</string>
     <string name="onboarding_disclaimer_title">重要說明</string>
-    <string name="onboarding_disclaimer_subtitle">Featherline 係一個記錄工具，唔提供醫療建議。血藥濃度數值係根據你嘅用藥計劃計算出嚟嘅模型估算值，唔係實際測量值。呢啲數值唔應該取代化驗檢查或臨床醫生嘅指導。</string>
+    <string name="onboarding_disclaimer_subtitle">My Doses 係一個記錄工具，唔提供醫療建議。血藥濃度數值係根據你嘅用藥計劃計算出嚟嘅模型估算值，唔係實際測量值。呢啲數值唔應該取代化驗檢查或臨床醫生嘅指導。</string>
     <string name="onboarding_disclaimer_data_heading">資料同私隱</string>
     <string name="onboarding_disclaimer_data_body">所有用藥、劑量同化驗資料都會儲存喺你部裝置嘅本機加密資料庫。呢個應用程式唔會使用任何分析或第三方追蹤服務。預設情況下，你嘅資料唔會離開你部裝置——你可以隨時匯出加密備份。</string>
     <string name="onboarding_disclaimer_estimates_heading">估算同建模</string>
@@ -1130,14 +1116,13 @@
     <string name="onboarding_disclaimer_advice_body">呢個應用程式顯示嘅資料只作教育用途，唔構成醫療建議。佢唔係醫療裝置，亦唔可以診斷、治療、治癒或預防任何疾病。更改用藥方案之前，請務必諮詢合資格嘅臨床醫生。</string>
     <string name="onboarding_disclaimer_reminders_heading">提醒</string>
     <string name="onboarding_disclaimer_reminders_body">用藥提醒要靠裝置嘅通知同鬧鐘權限。電池最佳化、勿擾模式或系統限制可能令提醒延遲或者未能送達。</string>
-    <string name="onboarding_disclaimer_view_full_policy">檢視完整私隱政策</string>
     <string name="onboarding_disclaimer_acknowledge_read">我已閱讀並同意</string>
     <string name="onboarding_continue">繼續</string>
     <string name="onboarding_notifications_title">開啟用藥提醒</string>
-    <string name="onboarding_notifications_subtitle">為咗喺你預定嘅服藥時間傳送提醒，Featherline 需要以下兩項權限，你可以隨時喺系統設定關閉佢哋</string>
-    <string name="onboarding_notifications_permission_subtitle">為咗喺你預定嘅服藥時間傳送提醒，Featherline 需要以下權限，你可以隨時喺系統設定關閉佢</string>
-    <string name="onboarding_notifications_master_subtitle">Featherline 可以喺你預定嘅服藥時間傳送提醒，你可以隨時喺設定關閉佢</string>
-    <string name="onboarding_notifications_master_alarm_subtitle">Featherline 可以喺你預定嘅服藥時間傳送提醒，你亦可以開啟精確鬧鐘，令通知更準時</string>
+    <string name="onboarding_notifications_subtitle">為咗喺你預定嘅服藥時間傳送提醒，My Doses 需要以下兩項權限，你可以隨時喺系統設定關閉佢哋</string>
+    <string name="onboarding_notifications_permission_subtitle">為咗喺你預定嘅服藥時間傳送提醒，My Doses 需要以下權限，你可以隨時喺系統設定關閉佢</string>
+    <string name="onboarding_notifications_master_subtitle">My Doses 可以喺你預定嘅服藥時間傳送提醒，你可以隨時喺設定關閉佢</string>
+    <string name="onboarding_notifications_master_alarm_subtitle">My Doses 可以喺你預定嘅服藥時間傳送提醒，你亦可以開啟精確鬧鐘，令通知更準時</string>
     <string name="onboarding_notifications_app_title">通知權限</string>
     <string name="onboarding_notifications_app_desc">喺預定嘅服藥時間傳送提醒</string>
     <string name="onboarding_notifications_alarm_title">精確鬧鐘</string>
@@ -1145,7 +1130,7 @@
     <string name="onboarding_notifications_optional">可選</string>
     <string name="onboarding_skip_notifications">跳過</string>
     <string name="onboarding_useful_title">建議完成嘅設定</string>
-    <string name="onboarding_useful_subtitle">以下步驟為可選項，可幫助 Featherline 提供更完整嘅記錄、提醒和估算</string>
+    <string name="onboarding_useful_subtitle">以下步驟為可選項，可幫助 My Doses 提供更完整嘅記錄、提醒和估算</string>
     <string name="onboarding_useful_plan_title">建立用藥計劃</string>
     <string name="onboarding_useful_plan_desc">新增用藥群組以啟用預測和提醒功能</string>
     <string name="onboarding_useful_plan_added">已新增群組</string>
@@ -1154,7 +1139,7 @@
     <string name="onboarding_useful_stock_title">追蹤庫存</string>
     <string name="onboarding_useful_stock_desc">記錄剩餘庫存以預估可用天數</string>
     <string name="onboarding_useful_stock_added">已啟用庫存追蹤</string>
-    <string name="onboarding_open_app">開啟 Featherline</string>
+    <string name="onboarding_open_app">開啟 My Doses</string>
     <string name="settings_calibration_remaining_analytes">%1$d 可用</string>
     <plurals name="reminder_notification_more_medications">
         <item quantity="other">……同埋另外 %1$d 種藥物</item>

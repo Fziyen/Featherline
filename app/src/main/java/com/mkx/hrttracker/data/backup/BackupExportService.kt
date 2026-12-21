@@ -677,7 +677,7 @@ class BackupExportService @Inject constructor(
             zoneId: ZoneId = ZoneId.systemDefault(),
         ): String {
             val timestamp = backupFileNameTimestampFormatter().format(exportedAt.atZone(zoneId))
-            return "featherline-backup-$timestamp$BACKUP_FILE_EXTENSION"
+            return "doses-backup-$timestamp$BACKUP_FILE_EXTENSION"
         }
 
         // What new files are named with. Restore checks neither name nor type (the

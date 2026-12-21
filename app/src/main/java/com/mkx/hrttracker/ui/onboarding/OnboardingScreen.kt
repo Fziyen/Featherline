@@ -22,7 +22,6 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -93,11 +92,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -213,7 +208,6 @@ internal fun shouldShowExactAlarmOnboardingCard(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OnboardingScreen(
-    onOpenPrivacyPolicy: () -> Unit,
     onCompleteEnabled: () -> Unit,
     onCompleteDeclined: () -> Unit,
     modifier: Modifier = Modifier,
@@ -422,7 +416,6 @@ fun OnboardingScreen(
                                 onAcceptedChange = { accepted = it },
                                 readToBottom = disclaimerReadToBottom,
                                 onReadToBottom = { disclaimerReadToBottom = true },
-                                onOpenPrivacyPolicy = onOpenPrivacyPolicy,
                             )
 
                             2 -> NotificationsStep(
@@ -990,7 +983,6 @@ private fun DisclaimerStep(
     onAcceptedChange: (Boolean) -> Unit,
     readToBottom: Boolean,
     onReadToBottom: () -> Unit,
-    onOpenPrivacyPolicy: () -> Unit,
 ) {
     val scrollState = rememberScrollState()
     val scope = rememberCoroutineScope()
@@ -1040,23 +1032,6 @@ private fun DisclaimerStep(
                     heading = stringResource(R.string.onboarding_disclaimer_reminders_heading),
                     body = stringResource(R.string.onboarding_disclaimer_reminders_body),
                     isLast = true,
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = buildAnnotatedString {
-                        withStyle(
-                            SpanStyle(
-                                color = MaterialTheme.colorScheme.primary,
-                                textDecoration = TextDecoration.Underline,
-                            )
-                        ) {
-                            append(stringResource(R.string.onboarding_disclaimer_view_full_policy))
-                        }
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier
-                        .clickable(onClick = onOpenPrivacyPolicy)
-                        .padding(vertical = 4.dp),
                 )
             }
         }
@@ -1683,7 +1658,6 @@ private fun OnboardingDisclaimerPreview() {
             onAcceptedChange = { },
             readToBottom = false,
             onReadToBottom = { },
-            onOpenPrivacyPolicy = { },
         )
     }
 }

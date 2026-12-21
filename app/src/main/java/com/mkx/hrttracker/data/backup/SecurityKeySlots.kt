@@ -592,8 +592,8 @@ class SecurityKeySlots @Inject constructor(
         // security-key API takes only a domain the app is associated with. Slots
         // made before keep "featherline-backup", their stored rpId.
         const val RP_ID = "featherline.asterismlabs.io"
-        private const val RP_NAME = "Featherline"
-        private const val USER_NAME = "Featherline backup"
+        private const val RP_NAME = "My Doses"
+        private const val USER_NAME = "My Doses backup"
         private const val HMAC_SECRET = "hmac-secret"
         private const val HMAC_SECRET_MC = "hmac-secret-mc"
         private const val CLIENT_PIN = "clientPin"

@@ -1014,7 +1014,7 @@ class BackupSettingsViewModelTest {
         advanceUntilIdle()
 
         val event = viewModel.backupExportEvents.replayCache.single() as BackupExportEvent.ChooseJsonFile
-        assertTrue(event.fileName, event.fileName.matches(Regex("""featherline-export-\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}\.json""")))
+        assertTrue(event.fileName, event.fileName.matches(Regex("""doses-export-\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}\.json""")))
         // It needs no key: before setup it works the same.
         coVerify(exactly = 0) { backupKeyStore.masterKey() }
     }

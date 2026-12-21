@@ -38,7 +38,7 @@ class PlainExportTest {
     @Test
     fun plainExportFileName_usesTheBackupTimestampInLocalTime() {
         assertEquals(
-            "featherline-export-2026-12-03_19-42-07.json",
+            "doses-export-2026-12-03_19-42-07.json",
             plainExportFileName(Instant.parse("2026-12-03T10:42:07Z"), ZoneId.of("Asia/Tokyo")),
         )
     }

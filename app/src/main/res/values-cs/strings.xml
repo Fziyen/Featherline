@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Featherline</string>
+    <string name="app_name">My Doses</string>
     <string name="tab_main">Domů</string>
     <string name="tab_plan">Plán</string>
     <string name="tab_journal">Deník</string>
@@ -724,20 +724,6 @@
     <string name="settings_diagnostics_export_success">Diagnostické protokoly byly exportovány</string>
     <string name="settings_diagnostics_export_failed">Diagnostické protokoly se nepodařilo exportovat</string>
     <string name="settings_about">O aplikaci</string>
-    <string name="settings_about_privacy_policy">Zásady ochrany osobních údajů</string>
-    <string name="settings_about_open_source_licenses">Licence open source</string>
-    <string name="settings_about_model">O modelu</string>
-    <string name="settings_github_repo">Repozitář GitHub</string>
-    <string name="settings_about_contact_developer">Kontaktovat vývojáře</string>
-    <string name="settings_about_feedback">Zpětná vazba a návrhy</string>
-    <string name="settings_about_feedback_summary">Odeslat zpětnou vazbu e-mailem</string>
-    <string name="settings_about_feedback_subject">%1$s – zpětná vazba</string>
-    <string name="settings_about_feedback_body">Zde popište svou zpětnou vazbu nebo návrh.\n\n\n---\nNázev verze: %1$s\nKód verze: %2$s</string>
-    <string name="settings_about_feedback_chooser_title">Odeslat zpětnou vazbu</string>
-    <string name="settings_about_feedback_no_email_app">Není k dispozici žádná e-mailová aplikace.</string>
-    <string name="settings_about_open_link_title">Otevřít externí odkaz</string>
-    <string name="settings_about_open_link_message">Tento odkaz se otevře mimo aplikaci. Pokračovat?</string>
-    <string name="settings_about_open_link_confirm">Otevřít</string>
     <string name="settings_about_app_info_copied">Zkopírováno.</string>
     <string name="personalization_weight">Tělesná hmotnost</string>
     <string name="personalization_weight_not_set">Nenastaveno</string>
@@ -781,7 +767,7 @@
     <string name="onboarding_start_tagline">Zaznamenávejte dávky HRT, sledujte plazmatické hladiny a mějte svůj režim pod kontrolou.</string>
     <string name="onboarding_start_cta">Začít</string>
     <string name="onboarding_disclaimer_title">Důležité informace</string>
-    <string name="onboarding_disclaimer_subtitle">Featherline slouží k vedení záznamů a neposkytuje zdravotní poradenství. Hodnoty plazmatické koncentrace jsou modelové odhady vypočítané z vašeho dávkovacího rozvrhu, nikoli naměřené hodnoty, a nemají nahrazovat laboratorní vyšetření ani doporučení zdravotnického pracovníka.</string>
+    <string name="onboarding_disclaimer_subtitle">My Doses slouží k vedení záznamů a neposkytuje zdravotní poradenství. Hodnoty plazmatické koncentrace jsou modelové odhady vypočítané z vašeho dávkovacího rozvrhu, nikoli naměřené hodnoty, a nemají nahrazovat laboratorní vyšetření ani doporučení zdravotnického pracovníka.</string>
     <string name="onboarding_disclaimer_data_heading">Data a soukromí</string>
     <string name="onboarding_disclaimer_data_body">Všechny údaje o lécích, dávkách a laboratorních výsledcích jsou uloženy v šifrované místní databázi ve vašem zařízení. Aplikace nepoužívá analytické ani sledovací služby třetích stran. Ve výchozím nastavení vaše data zařízení neopouštějí; šifrovanou zálohu můžete kdykoli exportovat.</string>
     <string name="onboarding_disclaimer_estimates_heading">Odhady a modelování</string>
@@ -790,14 +776,13 @@
     <string name="onboarding_disclaimer_advice_body">Informace zobrazené touto aplikací mají vzdělávací charakter a nepředstavují zdravotní poradenství. Aplikace není zdravotnickým prostředkem a nemůže stanovit diagnózu ani sloužit k léčbě, vyléčení či prevenci jakéhokoli onemocnění. Před změnou léčebného režimu se vždy poraďte s kvalifikovaným zdravotnickým pracovníkem.</string>
     <string name="onboarding_disclaimer_reminders_heading">Připomínky</string>
     <string name="onboarding_disclaimer_reminders_body">Připomínky dávek závisí na oprávněních zařízení k oznámením a budíkům. Optimalizace baterie nebo omezení systému mohou připomínky zpozdit či vynechat.</string>
-    <string name="onboarding_disclaimer_view_full_policy">Zobrazit úplné zásady ochrany osobních údajů</string>
     <string name="onboarding_disclaimer_acknowledge_read">Beru na vědomí a souhlasím</string>
     <string name="onboarding_continue">Pokračovat</string>
     <string name="onboarding_notifications_title">Zapnout připomínky dávek</string>
-    <string name="onboarding_notifications_subtitle">Aby mohla aplikace Featherline odesílat připomínky v naplánovaných časech dávek, potřebuje následující dvě oprávnění. V nastavení systému je můžete kdykoli odvolat.</string>
-    <string name="onboarding_notifications_permission_subtitle">Aby mohla aplikace Featherline odesílat připomínky v naplánovaných časech dávek, potřebuje následující oprávnění. V nastavení systému je můžete kdykoli odvolat.</string>
-    <string name="onboarding_notifications_master_subtitle">Featherline může odesílat připomínky v naplánovaných časech dávek. V nastavení je můžete kdykoli vypnout.</string>
-    <string name="onboarding_notifications_master_alarm_subtitle">Featherline může odesílat připomínky v naplánovaných časech dávek. Přesnější načasování oznámení můžete povolit také pomocí přesných budíků.</string>
+    <string name="onboarding_notifications_subtitle">Aby mohla aplikace My Doses odesílat připomínky v naplánovaných časech dávek, potřebuje následující dvě oprávnění. V nastavení systému je můžete kdykoli odvolat.</string>
+    <string name="onboarding_notifications_permission_subtitle">Aby mohla aplikace My Doses odesílat připomínky v naplánovaných časech dávek, potřebuje následující oprávnění. V nastavení systému je můžete kdykoli odvolat.</string>
+    <string name="onboarding_notifications_master_subtitle">My Doses může odesílat připomínky v naplánovaných časech dávek. V nastavení je můžete kdykoli vypnout.</string>
+    <string name="onboarding_notifications_master_alarm_subtitle">My Doses může odesílat připomínky v naplánovaných časech dávek. Přesnější načasování oznámení můžete povolit také pomocí přesných budíků.</string>
     <string name="onboarding_notifications_app_title">Oznámení aplikace</string>
     <string name="onboarding_notifications_app_desc">Odesílat připomínky v naplánovaných časech dávek.</string>
     <string name="onboarding_notifications_alarm_title">Přesné budíky</string>
@@ -805,7 +790,7 @@
     <string name="onboarding_notifications_optional">Volitelné</string>
     <string name="onboarding_skip_notifications">Přeskočit</string>
     <string name="onboarding_useful_title">Doporučené nastavení</string>
-    <string name="onboarding_useful_subtitle">Tyto kroky jsou volitelné, ale mohou aplikaci Featherline pomoci poskytovat úplnější přehledy, připomínky a odhady.</string>
+    <string name="onboarding_useful_subtitle">Tyto kroky jsou volitelné, ale mohou aplikaci My Doses pomoci poskytovat úplnější přehledy, připomínky a odhady.</string>
     <string name="onboarding_useful_plan_title">Vytvořte svůj první plán</string>
     <string name="onboarding_useful_plan_desc">Přidáním skupiny léků zapnete předpovědi a připomínky.</string>
     <string name="onboarding_useful_plan_added">Skupina přidána</string>
@@ -814,7 +799,7 @@
     <string name="onboarding_useful_stock_title">Sledujte zásobu</string>
     <string name="onboarding_useful_stock_desc">Zaznamenejte zbývající zásobu, aby bylo možné odhadnout její výdrž.</string>
     <string name="onboarding_useful_stock_added">Sledování zásoby zapnuto</string>
-    <string name="onboarding_open_app">Otevřít Featherline</string>
+    <string name="onboarding_open_app">Otevřít My Doses</string>
     <string name="settings_calibration_remaining_analytes">K dispozici: %1$d</string>
     <string name="main_e2_title">Estradiol · odhad</string>
     <string name="main_e2_chart_title_seven_days">Trend za 7 dní</string>
@@ -1322,7 +1307,7 @@
     <string name="settings_backup_key_no_saved">Žádný uložený klíč nenalezen</string>
     <string name="settings_backup_key_field_label">Klíč pro obnovení</string>
     <string name="settings_backup_key_paste">Vložit</string>
-    <string name="settings_backup_restore_newer_version">Vytvořeno novější verzí Featherline. Nejprve aplikaci aktualizujte.</string>
+    <string name="settings_backup_restore_newer_version">Vytvořeno novější verzí My Doses. Nejprve aplikaci aktualizujte.</string>
     <string name="settings_backup_restore_this_device">Toto zařízení</string>
     <string name="settings_backup_restore_details_time">%1$s, %2$s</string>
     <string name="settings_backup_unlock_title">Odemknout zálohu</string>
@@ -1482,6 +1467,6 @@
     <string name="settings_backup_file_exists">Soubor s tímto názvem už existuje, vyberte jiný název</string>
     <string name="settings_backup_export_json_saving">Exportování dat…</string>
     <string name="external_import_featherline_confirm_title">Importovat tento soubor?</string>
-    <string name="external_import_newer_version">Vytvořeno novější verzí Featherline. Nejprve aplikaci aktualizujte.</string>
+    <string name="external_import_newer_version">Vytvořeno novější verzí My Doses. Nejprve aplikaci aktualizujte.</string>
     <string name="settings_backup_section_export_import">Export a import</string>
 </resources>

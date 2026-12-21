@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Featherline</string>
+    <string name="app_name">My Doses</string>
     <string name="tab_main">ホーム</string>
     <string name="tab_plan">予定</string>
     <string name="tab_journal">日記</string>

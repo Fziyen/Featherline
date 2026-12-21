@@ -116,6 +116,6 @@ class RecoveryKeyPasswordManager @Inject constructor(
 
         // The entry's name starts with the app's, never a translated string: the same key
         // saved after a language change must land on the same entry.
-        val APP_NAME = if (BuildConfig.DEBUG) "Featherline Debug" else "Featherline"
+        val APP_NAME = if (BuildConfig.DEBUG) "My Doses Debug" else "My Doses"
     }
 }

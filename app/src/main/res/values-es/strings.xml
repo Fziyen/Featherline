@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Featherline</string>
+    <string name="app_name">My Doses</string>
     <string name="tab_main">Inicio</string>
     <string name="tab_plan">Plan</string>
     <string name="tab_journal">Cuaderno</string>

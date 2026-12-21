@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Featherline"
+rootProject.name = "MyDoses"
 include(":app")
 include(":benchmark")

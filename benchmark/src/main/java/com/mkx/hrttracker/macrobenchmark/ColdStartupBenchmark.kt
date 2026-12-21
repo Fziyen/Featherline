@@ -32,7 +32,7 @@ class ColdStartupBenchmark {
 
     @Test
     fun coldStartup() = benchmarkRule.measureRepeated(
-        packageName = "com.mkx.hrttracker.benchmark",
+        packageName = "com.fziyen.doses.benchmark",
         metrics = listOf(StartupTimingMetric()),
         iterations = 10,
         startupMode = StartupMode.COLD,

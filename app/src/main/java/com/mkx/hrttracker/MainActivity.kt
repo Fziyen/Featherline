@@ -37,8 +37,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.res.stringResource
-import androidx.core.net.toUri
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
@@ -296,7 +294,6 @@ class MainActivity : AppCompatActivity() {
                     val context = LocalContext.current
                     val density = LocalDensity.current
                     val layoutDirection = LocalLayoutDirection.current
-                    val privacyPolicyUrl = stringResource(R.string.privacy_policy_url)
                     val onboardingChromeHazeState = rememberChromeHazeState()
 
                     LaunchedEffect(
@@ -460,14 +457,6 @@ class MainActivity : AppCompatActivity() {
                                                 .hazeSourceArea(onboardingChromeHazeState),
                                         ) {
                                             OnboardingScreen(
-                                                onOpenPrivacyPolicy = {
-                                                    context.startActivity(
-                                                        Intent(
-                                                            Intent.ACTION_VIEW,
-                                                            privacyPolicyUrl.toUri()
-                                                        )
-                                                    )
-                                                },
                                                 onCompleteEnabled =
                                                     onboardingViewModel::completeWithRemindersEnabled,
                                                 onCompleteDeclined =

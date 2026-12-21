@@ -30,7 +30,7 @@ internal data class ScheduledBackupName(
 )
 
 /**
- * `featherline-<auto|manual>-<model>-<deviceId>-<UTC time>Z.flbackup`. The name carries
+ * `doses-<auto|manual>-<model>-<deviceId>-<UTC time>Z.flbackup`. The name carries
  * what the Manage backups page shows, so listing reads no file. It is plaintext to the
  * storage provider, so it holds the model code ([fileNameModel]), never the name
  * the user gave the phone.
@@ -43,7 +43,7 @@ internal fun scheduledBackupFileName(
 ): String {
     require(DEVICE_ID.matches(deviceId)) { "Not a device id: $deviceId." }
     val time = TIMESTAMP.format(createdAt.truncatedTo(ChronoUnit.SECONDS).atOffset(ZoneOffset.UTC))
-    return "featherline-${kind.namePart}-${fileNameModel(model)}-$deviceId-${time}Z$SCHEDULED_BACKUP_EXTENSION"
+    return "doses-${kind.namePart}-${fileNameModel(model)}-$deviceId-${time}Z$SCHEDULED_BACKUP_EXTENSION"
 }
 
 /**
@@ -187,7 +187,7 @@ private const val MAX_MODEL_LENGTH = 32
 private val OUTSIDE_FILE_NAME = Regex("[^A-Za-z0-9._-]+")
 private val DEVICE_ID = Regex("[0-9a-f]{8}")
 private val NAME = Regex(
-    """^featherline-(auto|manual)-(.+)-([0-9a-f]{8})-(\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2})Z(?: \(\d+\))?\.(?:flbackup|hrtbackup)$""",
+    """^(?:doses|featherline)-(auto|manual)-(.+)-([0-9a-f]{8})-(\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2})Z(?: \(\d+\))?\.(?:flbackup|hrtbackup)$""",
 )
 
 // uuuu with STRICT, so a day like 02-30 doesn't parse; UTC, so name order is time order.

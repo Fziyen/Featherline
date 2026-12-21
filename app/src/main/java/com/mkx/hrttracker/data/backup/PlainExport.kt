@@ -16,6 +16,6 @@ fun BackupSnapshot.forPlainExport(): BackupSnapshot = copy(
     settings = settings.copy(appLockGracePeriodOption = null, hideScreenContentEnabled = null),
 )
 
-/** `featherline-export-<yyyy-MM-dd_HH-mm-ss>.json`, with the backup file's timestamp. */
+/** `doses-export-<yyyy-MM-dd_HH-mm-ss>.json`, with the backup file's timestamp. */
 fun plainExportFileName(exportedAt: Instant, zoneId: ZoneId = ZoneId.systemDefault()): String =
-    "featherline-export-${backupFileNameTimestampFormatter().format(exportedAt.atZone(zoneId))}.json"
+    "doses-export-${backupFileNameTimestampFormatter().format(exportedAt.atZone(zoneId))}.json"

@@ -6,14 +6,12 @@ import com.mkx.hrttracker.ui.components.PageTitle
 import com.mkx.hrttracker.ui.components.rememberPageTitleState
 import android.Manifest
 import android.annotation.SuppressLint
-import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Build
 import android.os.SystemClock
 import android.provider.Settings
@@ -48,7 +46,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -103,7 +100,6 @@ import com.mkx.hrttracker.ui.components.AccessDenial
 import com.mkx.hrttracker.ui.components.AppContentContainer
 import com.mkx.hrttracker.ui.components.ExactAlarmAccessDialog
 import com.mkx.hrttracker.ui.components.FollowAccessDenial
-import com.mkx.hrttracker.ui.components.HazeAlertDialog
 import com.mkx.hrttracker.ui.components.HazeTopAppBar
 import com.mkx.hrttracker.ui.components.HrtDropdownMenuItem
 import com.mkx.hrttracker.ui.components.PreferenceMenuListItem
@@ -454,10 +450,6 @@ internal fun SettingsScreenContent(
     var isReminderRepeatsOpen by rememberSaveable { mutableStateOf(false) }
     // A close request takes effect after the wheels save their last turn, as in patch wear time.
     var reminderRepeatsScrolling by remember { mutableStateOf(false) }
-    var pendingExternalUrl by rememberSaveable { mutableStateOf<String?>(null) }
-    var pendingExternalLinkTitleRes by rememberSaveable { mutableStateOf<Int?>(null) }
-    val privacyPolicyUrl = stringResource(R.string.privacy_policy_url)
-    var showFeedbackEmailDialog by rememberSaveable { mutableStateOf(false) }
     val (isAppLockGracePeriodMenuExpanded, setAppLockGracePeriodMenuExpanded) =
         remember { mutableStateOf(false) }
     val (isDarkModeMenuExpanded, setDarkModeMenuExpanded) = remember { mutableStateOf(false) }
@@ -498,18 +490,6 @@ internal fun SettingsScreenContent(
         appVersionInfo.versionName,
         appVersionInfo.versionCode.toString()
     )
-    val feedbackSubject = stringResource(R.string.settings_about_feedback_subject, appName)
-    val feedbackBody = stringResource(
-        R.string.settings_about_feedback_body,
-        appVersionInfo.versionName,
-        appVersionInfo.versionCode.toString()
-    )
-    val feedbackChooserTitle = stringResource(R.string.settings_about_feedback_chooser_title)
-    val feedbackNoEmailAppMessage = stringResource(R.string.settings_about_feedback_no_email_app)
-    fun showExternalLinkDialog(url: String, @StringRes titleRes: Int) {
-        pendingExternalUrl = url
-        pendingExternalLinkTitleRes = titleRes
-    }
 
     val scrollState = rememberScrollState()
     StopScrollingOffScreen(scrollState)
@@ -1174,124 +1154,6 @@ internal fun SettingsScreenContent(
                 HrtSection(title = stringResource(R.string.settings_about)) {
                     item {
                         SettingsSegmentedListItem(
-                            title = stringResource(R.string.settings_about_privacy_policy),
-                            onClick = {
-                                showExternalLinkDialog(
-                                    url = privacyPolicyUrl,
-                                    titleRes = R.string.settings_about_privacy_policy
-                                )
-                            },
-                            leadingContent = {
-                                SettingsLeadingIconSlot(
-                                    painter = painterResource(R.drawable.ic_privacy_tip)
-                                )
-                            },
-                            trailingContent = {
-                                SettingsLinkTrailingIcon()
-                            }
-                        )
-                    }
-
-                    item {
-                        SettingsSegmentedListItem(
-                            title = stringResource(R.string.settings_about_open_source_licenses),
-                            onClick = {
-                                showExternalLinkDialog(
-                                    url = BuildConfig.THIRD_PARTY_NOTICES_URL,
-                                    titleRes = R.string.settings_about_open_source_licenses
-                                )
-                            },
-                            leadingContent = {
-                                SettingsLeadingIconSlot(
-                                    painter = painterResource(R.drawable.ic_code_blocks)
-                                )
-                            },
-                            trailingContent = {
-                                SettingsLinkTrailingIcon()
-                            }
-                        )
-                    }
-
-                    item {
-                        SettingsSegmentedListItem(
-                            title = stringResource(R.string.settings_about_model),
-                            onClick = {
-                                showExternalLinkDialog(
-                                    url = MODEL_REPOSITORY_URL,
-                                    titleRes = R.string.settings_about_model
-                                )
-                            },
-                            leadingContent = {
-                                SettingsLeadingIconSlot(
-                                    painter = painterResource(R.drawable.ic_quick_reference)
-                                )
-                            },
-                            trailingContent = {
-                                SettingsLinkTrailingIcon()
-                            }
-                        )
-                    }
-
-                    item {
-                        SettingsSegmentedListItem(
-                            title = stringResource(R.string.settings_github_repo),
-                            onClick = {
-                                showExternalLinkDialog(
-                                    url = APP_REPOSITORY_URL,
-                                    titleRes = R.string.settings_github_repo
-                                )
-                            },
-                            leadingContent = {
-                                SettingsLeadingIconSlot(
-                                    painter = painterResource(R.drawable.ic_github),
-                                    iconSize = 20.dp
-                                )
-                            },
-                            trailingContent = {
-                                SettingsLinkTrailingIcon()
-                            }
-                        )
-                    }
-
-                    item {
-                        SettingsSegmentedListItem(
-                            title = stringResource(R.string.settings_about_contact_developer),
-                            onClick = {
-                                showExternalLinkDialog(
-                                    url = DEVELOPER_X_URL,
-                                    titleRes = R.string.settings_about_contact_developer
-                                )
-                            },
-                            leadingContent = {
-                                SettingsLeadingIconSlot(
-                                    painter = painterResource(R.drawable.ic_x),
-                                    iconSize = 18.dp
-                                )
-                            },
-                            trailingContent = {
-                                SettingsLinkTrailingIcon()
-                            }
-                        )
-                    }
-
-                    item {
-                        SettingsSegmentedListItem(
-                            title = stringResource(R.string.settings_about_feedback),
-                            supportingText = stringResource(R.string.settings_about_feedback_summary),
-                            onClick = { showFeedbackEmailDialog = true },
-                            leadingContent = {
-                                SettingsLeadingIconSlot(
-                                    painter = painterResource(R.drawable.ic_contact_support)
-                                )
-                            },
-                            trailingContent = {
-                                SettingsLinkTrailingIcon()
-                            }
-                        )
-                    }
-
-                    item {
-                        SettingsSegmentedListItem(
                             title = appName,
                             supportingText = appInfoSummary,
                             onClick = {
@@ -1349,66 +1211,6 @@ internal fun SettingsScreenContent(
                 onRequestExactAlarmAccess()
             },
             onDismiss = { showExactAlarmRecoveryDialog = false }
-        )
-    }
-
-    val externalUrl = pendingExternalUrl
-    if (externalUrl != null || showFeedbackEmailDialog) {
-        @StringRes val dialogTitleRes = when {
-            externalUrl != null -> pendingExternalLinkTitleRes
-            showFeedbackEmailDialog -> R.string.settings_about_feedback
-            else -> null
-        } ?: R.string.settings_about_open_link_title
-        HazeAlertDialog(
-            onDismissRequest = {
-                pendingExternalUrl = null
-                pendingExternalLinkTitleRes = null
-                showFeedbackEmailDialog = false
-            },
-            title = { Text(text = stringResource(dialogTitleRes)) },
-            text = { Text(text = stringResource(R.string.settings_about_open_link_message)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        when {
-                            externalUrl != null -> {
-                                context.startActivity(
-                                    Intent(
-                                        Intent.ACTION_VIEW,
-                                        externalUrl.toUri()
-                                    )
-                                )
-                            }
-
-                            showFeedbackEmailDialog -> {
-                                launchFeedbackEmail(
-                                    context = context,
-                                    subject = feedbackSubject,
-                                    body = feedbackBody,
-                                    chooserTitle = feedbackChooserTitle,
-                                    noEmailAppMessage = feedbackNoEmailAppMessage
-                                )
-                            }
-                        }
-                        pendingExternalUrl = null
-                        pendingExternalLinkTitleRes = null
-                        showFeedbackEmailDialog = false
-                    }
-                ) {
-                    Text(text = stringResource(R.string.settings_about_open_link_confirm))
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = {
-                        pendingExternalUrl = null
-                        pendingExternalLinkTitleRes = null
-                        showFeedbackEmailDialog = false
-                    }
-                ) {
-                    Text(text = stringResource(R.string.cancel))
-                }
-            }
         )
     }
 
@@ -1716,33 +1518,6 @@ private fun resolveLongPackageVersionCode(packageInfo: PackageInfo): Long {
     return packageInfo.longVersionCode
 }
 
-private fun launchFeedbackEmail(
-    context: Context,
-    subject: String,
-    body: String,
-    chooserTitle: String,
-    noEmailAppMessage: String
-) {
-    val uri = (FEEDBACK_EMAIL_URI +
-            "?subject=${Uri.encode(subject)}" +
-            "&body=${Uri.encode(body)}").toUri()
-
-    val intent = Intent(Intent.ACTION_SENDTO, uri)
-
-    try {
-        context.startActivity(Intent.createChooser(intent, chooserTitle))
-    } catch (exception: ActivityNotFoundException) {
-        Toast.makeText(context, noEmailAppMessage, Toast.LENGTH_SHORT).show()
-    }
-}
-
-private const val FEEDBACK_EMAIL_URI = "mailto:support@asterismlabs.io"
-private const val MODEL_REPOSITORY_URL =
-    "https://github.com/mkx173/Featherline/blob/main/docs/pk-differences.md"
-
-private const val APP_REPOSITORY_URL =
-    "https://github.com/mkx173/Featherline"
-private const val DEVELOPER_X_URL = "https://x.com/mikanmkx"
 // Also how long the recovery key's Copy button shows its check.
 internal const val VERSION_COPY_THROTTLE_MS = 2_000L
 private const val VERSION_EASTER_EGG_TAP_COUNT = 5

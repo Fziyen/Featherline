@@ -2638,7 +2638,7 @@ internal val RecoveryKeyOutputTransformation = OutputTransformation {
     }
 }
 
-private const val RECOVERY_KEY_CLIP_LABEL = "featherline-recovery-key"
+private const val RECOVERY_KEY_CLIP_LABEL = "doses-recovery-key"
 
 // The key card: a 112dp QR inside 12dp of padding. Confirm's plate is as tall.
 private val RECOVERY_KEY_CARD_PADDING = 12.dp
@@ -3057,7 +3057,7 @@ internal fun ImportSourceSheet(onPick: (ImportSource) -> Unit, onDismiss: () -> 
 
 /** A source's name as its users know it, the same in every language. */
 internal fun importSourceName(source: ImportSource): String = when (source) {
-    ImportSource.FEATHERLINE -> "Featherline"
+    ImportSource.FEATHERLINE -> "My Doses"
     ImportSource.OYAMA -> "Oyama Tracker"
     ImportSource.TRANSMTF -> "Transmtf HRT Tracker"
     ImportSource.HRT_RECORDER -> "HRT Recorder"
@@ -3426,7 +3426,7 @@ internal fun Modifier.backupRowDimmed(dimmed: Boolean): Modifier = if (dimmed) a
 // ---------------------------------------------------------------------------
 
 private const val PREVIEW_RECOVERY_KEY = "K7QM3XRT9F2BHW4D"
-private const val PREVIEW_FILE_NAME = "featherline-backup-2026-10-12_23-31-04.flbackup"
+private const val PREVIEW_FILE_NAME = "doses-backup-2026-10-12_23-31-04.flbackup"
 private const val PREVIEW_DATE_LABEL = "12 Oct 2026"
 
 internal fun previewKeyringSlot(type: String, id: String = type): KeyringSlot = KeyringSlot(

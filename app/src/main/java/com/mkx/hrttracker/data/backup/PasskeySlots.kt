@@ -104,7 +104,7 @@ class PasskeySlots @Inject constructor(
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) throw PasskeyProviderUnavailableException(null)
         val random = SecureRandom()
         // The line a password manager shows under the site: the app's own name
-        // and the slot's ID, so a debug build's passkey reads "Featherline Debug
+        // and the slot's ID, so a debug build's passkey reads "My Doses Debug
         // backup (7ad3f1)", and the app's row finds its entry.
         val userName = RecoveryKey.entryName("${activity.getString(R.string.app_name)} backup", RecoveryKey.passkeyId(slotId))
         // An adopted keyring's salt that isn't one this build would write is not shared.
@@ -413,7 +413,7 @@ class PasskeySlots @Inject constructor(
         // What a password manager lists the passkey under. It must serve
         // /.well-known/assetlinks.json itself, with no redirect.
         const val RP_ID = "featherline.asterismlabs.io"
-        private const val RP_NAME = "Featherline"
+        private const val RP_NAME = "My Doses"
         private const val PRF_SALT_LENGTH_BYTES = 32
         private const val PRF_OUTPUT_LENGTH_BYTES = 32
     }
